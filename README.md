@@ -1,5 +1,7 @@
 # Agentic SDLC Template (v1.1.0)
 
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 A structured, governance-first Software Development Life Cycle (SDLC) framework optimized for AI coding agents and human-agent collaboration.
 
 ## Overview
@@ -105,3 +107,11 @@ Run the governance integrity validator:
 ```bash
 python .github/scripts/validate_agentic_sdlc.py
 ```
+
+---
+
+## License & Compliance
+This project is licensed under the **Apache License, Version 2.0**.
+- Complete License Text: [`LICENSE`](LICENSE)
+- Attribution & Copyright: [`NOTICE`](NOTICE)
+- Compliance & 3rd-Party Policy Guide: [`docs/LICENSE_POLICY.md`](docs/LICENSE_POLICY.md)

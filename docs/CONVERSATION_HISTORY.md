@@ -132,6 +132,23 @@ UI 프론트엔드부터 백엔드 API, 데이터 모델, 런타임 AI 및 테�
 
 ---
 
+### Phase 5: Apache License 2.0 및 라이선스 정책 표준화
+오픈소스 및 상용 환경에서의 개방성, 특허 보호 및 거버넌스 컴플라이언스를 위해 Apache License 2.0 및 관련 정책 체계를 구축했습니다:
+
+1. **공식 라이선스 및 고지 문서 (`LICENSE`, `NOTICE`)**:
+   - 루트 디렉터리에 Apache Software Foundation 공식 Apache License 2.0 전문([`LICENSE`](file:///F:/repository/agentic-sdlc-template/LICENSE)) 및 프로젝트 저작권/귀속 고지문([`NOTICE`](file:///F:/repository/agentic-sdlc-template/NOTICE)) 추가.
+2. **라이선스 정책 및 컴플라이언스 가이드 ([`docs/LICENSE_POLICY.md`](file:///F:/repository/agentic-sdlc-template/docs/LICENSE_POLICY.md))**:
+   - Apache 2.0 허용 권한, 준수 조건, 제약 사항 및 특허권 허여(Patent Grant) 명시.
+   - 소스 코드 상단 SPDX 식별자 및 표준 헤더 템플릿(SPDX-License-Identifier: `Apache-2.0`) 규정.
+   - 서드파티 의존성 호환성 3단계 분류 체계(Category A 허용, Category B 조건부, Category X 엄격 금지) 확립.
+   - 기여(Contribution) 및 개발자 기여 인증(DCO) 정책 명시.
+3. **프로젝트 메타데이터 및 문서 연동**:
+   - `project.yaml`에 `license: "Apache-2.0"` 명시.
+   - `README.md`에 라이선스 배지 및 `License & Compliance` 섹션 추가.
+   - `validate_agentic_sdlc.py`에 `LICENSE`, `NOTICE`, `docs/LICENSE_POLICY.md` 무결성 검증 항목 추가 (7/7 Checks PASS).
+
+---
+
 ## 3. 거버넌스 및 유효성 검증 (Validation)
 
 통합 유효성 검증 스크립트 실행 결과:
@@ -236,6 +253,7 @@ agentic-sdlc-template/
 │   └── templates/                          # 산출물, 승인 패키지, 변경관리, UI 템플릿
 ├── docs/
 │   ├── CONVERSATION_HISTORY.md             # [본 문서] 인수인계 및 히스토리
+│   ├── LICENSE_POLICY.md                   # Apache-2.0 라이선스 정책 및 컴플라이언스 가이드
 │   ├── agentic_sdlc_process_diagrams.html  # 프로세스 시각화 다이어그램
 │   ├── 00-project-definition/ ~ 05-release/ # Phase별 공식 엔지니어링 산출물
 │   ├── changes/                            # CHANGE_REGISTER.md 및 CR-XXXX별 산출물
@@ -246,6 +264,8 @@ agentic-sdlc-template/
 ├── infra/                                  # IaC 및 환경 설정
 ├── scripts/                                # CI, 배포, 스모크 테스트 스크립트
 ├── .github/                                # CI/CD 액션, 검증 스크립트, PR/Issue 템플릿
+├── LICENSE                                 # Apache License 2.0 공식 전문
+├── NOTICE                                  # 저작권 및 프로젝트 귀속 고지문
 ├── project.yaml                            # 프로젝트 거버넌스 & UI 툴체인 메타데이터 (v1.1.0)
 └── README.md                               # 프레임워크 공식 매뉴얼
 ```

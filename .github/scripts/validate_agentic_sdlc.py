@@ -45,6 +45,9 @@ def check_required_root_files():
         "project.yaml",
         ".env.example",
         ".gitignore",
+        "LICENSE",
+        "NOTICE",
+        "docs/LICENSE_POLICY.md",
     ]
     for rel_path in required_files:
         p = REPO_ROOT / rel_path
