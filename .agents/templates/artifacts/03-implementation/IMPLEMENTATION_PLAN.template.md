@@ -33,7 +33,16 @@ source_artifacts:
 <현재 구현상태>
 
 
-## 5. Planned Changes
+## 5. Git Branch Strategy (Rule 05)
+
+- **Cycle / Change ID**: `<INIT-001 or CR-XXXX>`
+- **Base Branch**: `main` (Base Commit: `<BASE_COMMIT_SHA>`)
+- **Working Branch**: `<change/CR-XXXX-short-slug or feat/INIT-001-short-slug>`
+- **Target Merge Branch**: `main` (Pull Request + `ci-gate` + Human Review 필수, 직접 커밋 금지)
+- **Branch Guard Check**: `python .github/scripts/check_working_branch.py --cycle <CYCLE_ID>`
+
+
+## 6. Planned Changes
 
 ### Files to Create
 
@@ -54,21 +63,21 @@ source_artifacts:
 -
 
 
-## 6. API Impact
+## 7. API Impact
 
 NONE / YES
 
 Details:
 
 
-## 7. Database Impact
+## 8. Database Impact
 
 NONE / YES
 
 Details:
 
 
-## 8. Dependency Impact
+## 9. Dependency Impact
 
 NONE / YES
 
@@ -77,38 +86,38 @@ New Dependency:
 Reason:
 
 
-## 9. Security Impact
+## 10. Security Impact
 
 NONE / YES
 
 Details:
 
 
-## 10. Configuration Impact
+## 11. Configuration Impact
 
 -
 
 
-## 11. Test Plan
+## 12. Test Plan
 
 | Test | Related AC | Expected Result |
 |---|---|---|
 | | | |
 
 
-## 12. Risks
+## 13. Risks
 
 | Risk | Impact | Mitigation |
 |---|---|---|
 | | | |
 
 
-## 13. Rollback Plan
+## 14. Rollback Plan
 
 -
 
 
-## 14. Approval
+## 15. Approval
 
 G3 — Implementation Plan Approval
 

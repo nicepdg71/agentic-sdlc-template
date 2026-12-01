@@ -6,6 +6,14 @@
   "stage": "BUILD",
   "status": "DRAFT",
   "artifact_version": "0.1",
+  "git": {
+    "base_branch": "main",
+    "working_branch": "<change/CR-XXXX-short-slug or feat/INIT-001-short-slug>",
+    "base_commit": "<BASE-COMMIT-SHA>",
+    "head_commit": "<HEAD-COMMIT-SHA>",
+    "branch_guard_passed": false,
+    "pull_request_url": ""
+  },
   "inputs": [
     {
       "artifact_id": "<DESIGN-HANDOFF-ID>",

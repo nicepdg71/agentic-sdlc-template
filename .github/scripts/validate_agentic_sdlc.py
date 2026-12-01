@@ -71,6 +71,10 @@ def check_required_root_files():
             info(f"Validated project.yaml i18n configuration (default: {p_data['i18n'].get('default_locale')}, locales: {p_data['i18n'].get('supported_locales')}).")
         else:
             error("project.yaml missing or invalid 'i18n' configuration block.")
+        if "git" in p_data and p_data["git"].get("enforce_working_branch") is True:
+            info(f"Validated project.yaml git branching policy (default: {p_data['git'].get('default_branch')}, protected: {p_data['git'].get('protected_branches')}).")
+        else:
+            error("project.yaml missing or invalid 'git' branching configuration block.")
     except ImportError:
         # If PyYAML is not installed, parse via text
         with open(REPO_ROOT / "project.yaml", "r", encoding="utf-8") as f:
@@ -85,6 +89,10 @@ def check_required_root_files():
             info("project.yaml specifies i18n configuration.")
         else:
             error("project.yaml missing i18n block.")
+        if "git:" in content and "enforce_working_branch:" in content:
+            info("project.yaml specifies git branching configuration.")
+        else:
+            error("project.yaml missing git branching block.")
 
 
 def check_agents_governance_structure():
@@ -345,6 +353,10 @@ def check_ci_cd_and_scripts():
         error("Missing .github/CODEOWNERS")
     if not (github_dir / "ISSUE_TEMPLATE" / "change-request.md").is_file():
         error("Missing .github/ISSUE_TEMPLATE/change-request.md")
+    if not (github_dir / "scripts" / "check_working_branch.py").is_file():
+        error("Missing .github/scripts/check_working_branch.py")
+    else:
+        info("Found Git branch guard script: .github/scripts/check_working_branch.py")
 
 
 def main():

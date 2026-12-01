@@ -1,5 +1,14 @@
 # Pull Request
 
+## 0. Cycle & Git Branch Metadata (Rule 05)
+
+- **Cycle / Change ID**: `<INIT-001 or CR-XXXX>`
+- **Source Working Branch**: `<change/CR-XXXX-short-slug or feat/INIT-001-short-slug>`
+- **Target Branch**: `main`
+- **Branch Guard Verified**: `[ ]` (`python .github/scripts/check_working_branch.py`)
+
+---
+
 ## 1. Change Summary
 
 변경 목적을 간략하게 설명한다.

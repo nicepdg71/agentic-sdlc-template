@@ -32,6 +32,12 @@ owner: "@pm"
 - **Release Commit**: <RELEASE_COMMIT_SHA>
 - **Release Date**: <ISO8601_TIMESTAMP>
 
+## Git Branch & Pull Request Verification (Rule 05)
+- **Working Branch**: `<change/<CR_ID>-<short-slug>>`
+- **Pull Request**: `<PR_URL_OR_NUMBER>` (Human Reviewed & Merged to `main`)
+- **Release Tag**: `v<RELEASED_VERSION>`
+- **Branch Cleanup Status**: `<DELETED / ARCHIVED>`
+
 ## Traceability Verification
 - **Traceability Status**: COMPLETE
 - **Matrix Reference**: `docs/changes/<CR_ID>/CHANGE_TRACEABILITY.md`

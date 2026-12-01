@@ -21,6 +21,7 @@ All post-baseline or post-release changes must follow the structured change proc
    - Release Configuration (`docs/05-release/`)
 3. **Earliest Impacted Stage Determination**: Identify the earliest affected stage (`DEFINE`, `SPEC`, `DESIGN`, `BUILD PLAN`, `VERIFY`, `RELEASE`).
 4. **Human Authorization**: Obtain explicit human decision (`APPROVE CR-XXXX` or `REJECT CR-XXXX: <reason>`).
-5. **Artifact STALE Marking**: Upon CR approval, downstream affected artifacts transition from `APPROVED` to `STALE`.
-6. **Re-entry & Re-approval**: Execute SDLC workflows starting at the Earliest Impacted Stage and re-obtain all required gates up to G5.
-7. **Change Closure**: Run `/close-change-cycle` to verify traceability and seal the change cycle.
+5. **Working Branch Isolation (Rule 05)**: Upon CR approval, designate and isolate the change cycle on a dedicated Working Branch (e.g., `change/CR-XXXX-<short-slug>` or `fix/CR-XXXX-<short-slug>`) branched from `main`. Direct modification on `main` is strictly prohibited.
+6. **Artifact STALE Marking**: Upon CR approval, downstream affected artifacts transition from `APPROVED` to `STALE`.
+7. **Re-entry & Re-approval**: Execute SDLC workflows starting at the Earliest Impacted Stage on the Working Branch and re-obtain all required gates up to G5 (integrating into `main` exclusively via Pull Request + Human Review).
+8. **Change Closure**: Run `/close-change-cycle` to verify traceability, PR merge, release tag, and branch cleanup, then seal the change cycle.

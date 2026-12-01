@@ -79,7 +79,15 @@ G3 승인을 받아야 한다.
 
 현재 Codebase와 Dependency를 확인한다.
 
-### 4. Change Scope
+### 4. Git Branch Strategy (Rule 05)
+
+`main` 및 보호 브랜치 직접 수정을 방지하기 위해 다음을 반드시 정의한다.
+
+- Base Branch: `main` (기준 Commit SHA)
+- Working Branch: `change/<CR_ID>-<short-slug>`, `fix/<CR_ID>-<short-slug>`, 또는 `feat/INIT-001-<short-slug>`
+- Target Merge Branch: `main` (Pull Request + `ci-gate` + Human Review 필수)
+
+### 5. Change Scope
 
 다음을 구분한다.
 
@@ -87,7 +95,7 @@ G3 승인을 받아야 한다.
 - 수정파일
 - 변경하지 않을 영역
 
-### 5. Impact Analysis
+### 6. Impact Analysis
 
 다음을 검토한다.
 
@@ -98,15 +106,15 @@ G3 승인을 받아야 한다.
 - Configuration
 - Deployment
 
-### 6. Test Plan
+### 7. Test Plan
 
 어떻게 검증할 것인지 정의한다.
 
-### 7. Risk
+### 8. Risk
 
 주요 위험을 정리한다.
 
-### 8. Rollback
+### 9. Rollback
 
 가능한 Rollback 방법을 작성한다.
 
@@ -140,9 +148,17 @@ G3가 APPROVED여야 한다.
 
 ## PROCEDURE B
 
-### 1. Working Branch 확인
+### 1. Working Branch Guard (Fail-Closed — 필수 선행)
 
-Protected Branch에 직접 작업하지 않는다.
+Protected Branch(`main`, `master`, `release/*`)에 직접 작업하거나 커밋하지 않는다.
+
+1. 소스 코드 수정 전 반드시 브랜치 가드를 실행한다:
+   `python .github/scripts/check_working_branch.py --cycle <CYCLE_ID>`
+2. 현재 브랜치가 `main` 등 보호 브랜치인 경우:
+   - 절대 파일을 수정하지 않는다.
+   - G3에서 승인된 Working Branch로 생성 및 전환한다 (`git checkout -b <working-branch>` 또는 기존 브랜치 `git checkout <working-branch>`).
+   - 브랜치 전환 후 `check_working_branch.py`를 재실행하여 PASS를 확인한 뒤에만 Step 2로 진행한다.
+   - 승인된 Working Branch가 불명확하면 `PROTECTED BRANCH GUARD TRIGGERED`를 출력하고 즉시 STOP한다.
 
 ### 2. Approved Plan 범위 구현
 
@@ -175,13 +191,15 @@ Database Rule(utf8mb4, UTC 타임스탬프)을 적용한다.
 
 실제 실행한다.
 
-### 9. Diff Review
+### 9. Diff Review & Atomic Commit
 
-관련 없는 변경과 Secret 포함 여부를 검사한다.
+- 관련 없는 변경과 Secret 포함 여부를 검사한다.
+- Working Branch(`main` 금지)에서 Conventional Commits 규격(Cycle/Change ID 및 Req ID 포함)으로 Atomic Commit한다.
+- `BUILD_HANDOFF.json`에 `git.base_branch`, `git.working_branch`, `git.base_commit`, `git.head_commit`을 기록한다.
 
 ### 10. Completion Report
 
-실제 결과를 보고한다.
+실제 결과(Working Branch명, Commit SHA, Lint/Test/Build 결과, PR 준비 상태)를 보고한다.
 
 
 ## REQUIRED OUTPUT B
@@ -227,6 +245,7 @@ PASS / FAIL / NOT EXECUTED
 
 - G2 미승인
 - G3 미승인
+- Protected Branch(`main` 등)에서 직접 수정 시도 감지 (`PROTECTED BRANCH GUARD TRIGGERED`)
 - Scope 밖 변경 필요
 - 신규 주요 Dependency 필요
 - Architecture 변경 필요

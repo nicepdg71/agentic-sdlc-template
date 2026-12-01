@@ -28,17 +28,18 @@ BUILD — Phase A
 
 1. 관련 Requirement ID를 식별한다.
 2. Acceptance Criteria를 확인한다.
-3. 현재 구현 상태를 분석한다.
-4. 생성파일을 식별한다.
-5. 수정파일을 식별한다.
-6. 변경하지 않을 영역을 명시한다.
-7. API 영향을 분석한다.
-8. DB 영향을 분석한다.
-9. Dependency 영향을 분석한다.
-10. Security 영향을 분석한다.
-11. Test Plan을 작성한다.
-12. Risk를 작성한다.
-13. Rollback 전략을 작성한다.
+3. 현재 구현 상태 및 기준 Git Commit을 분석한다.
+4. Git Working Branch 전략(Base Branch: `main`, Working Branch명, PR 대상 브랜치)을 정의한다.
+5. 생성파일을 식별한다.
+6. 수정파일을 식별한다.
+7. 변경하지 않을 영역을 명시한다.
+8. API 영향을 분석한다.
+9. DB 영향을 분석한다.
+10. Dependency 영향을 분석한다.
+11. Security 영향을 분석한다.
+12. Test Plan을 작성한다.
+13. Risk를 작성한다.
+14. Rollback 전략을 작성한다.
 
 # Critical Rule
 

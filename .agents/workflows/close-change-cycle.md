@@ -32,8 +32,10 @@ Supporting:
    - `docs/changes/CHANGE_REGISTER.md`에서 현재 `APPROVED` 상태인 Change Request 확인.
 2. **필수 Gate 통과 검증**:
    - `IMPACT_ANALYSIS.md`에 명시된 모든 Re-approval Gate(예: G1, G2, G3, G4, G5)의 승인 레코드가 `docs/approvals/<CR_ID>/`에 존재하는지 확인.
-3. **Production 배포 상태 검증**:
+3. **Production 배포 및 Git Branch 정리 상태 검증 (Rule 05)**:
    - `docs/05-release/RELEASE_HANDOFF.json`의 `status == "APPROVED"`, 릴리스 버전 및 Commit SHA 확인.
+   - Change Working Branch(`change/<CR_ID>-*` 또는 `fix/<CR_ID>-*`)가 Pull Request를 통해 `main`에 병합되었고, 해당 릴리스 태그(`v<VERSION>`)가 생성되었는지 확인.
+   - `project.yaml`의 `git.delete_branch_on_merge == true`인 경우, 병합 완료된 Working Branch 정리(`git branch -d <working-branch>`) 확인.
 4. **Traceability 무결성 검증**:
    - `docs/changes/<CR_ID>/CHANGE_TRACEABILITY.md`의 모든 항목이 PASS 상태이며 미연결/고아 코드가 없는지 검증.
 5. **CHANGE_CLOSURE.md 생성**:

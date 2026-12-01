@@ -43,10 +43,14 @@ Supporting:
 ## Execution
 
 1. `project.yaml` 및 Rules 확인
-2. `@devops` 역할 적용
-3. `.agents/prompts/05-release/PROMPT.md`의 PHASE A (RELEASE PREPARATION) 수행
-4. 배포 계획, 롤백 계획, 스모크 테스트 계획, 릴리스 노트 작성
-5. 산출물 생성/갱신:
+2. **Pull Request & `main` 병합 상태 확인 (Rule 05 & Rule 08)**:
+   - Working Branch의 Pull Request가 Human Review 및 CODEOWNERS 승인을 거쳐 `main`으로 정상 병합(Merge)되었는지 확인한다 (Agent 자체 병합 금지).
+   - 병합된 `main`의 정확한 Release Candidate Commit SHA를 식별하여 G5 심사 패키지에 고정(Commit Binding)한다.
+   - *(PR이 아직 `main`에 병합되지 않은 경우, Human 리뷰어에게 PR 병합을 요청하고 G5 대상 Commit SHA 확정 전까지 진행하지 않는다.)*
+3. `@devops` 역할 적용
+4. `.agents/prompts/05-release/PROMPT.md`의 PHASE A (RELEASE PREPARATION) 수행
+5. 배포 계획, 롤백 계획, 스모크 테스트 계획, 릴리스 노트 작성
+6. 산출물 생성/갱신:
    - `docs/05-release/RELEASE_PLAN.md`
    - `docs/05-release/RELEASE_CHECKLIST.md`
    - `docs/05-release/RELEASE_NOTES.md`

@@ -6,6 +6,18 @@ governance:
   enforce_human_approval: true
   traceability_required: true
   phase_gates_strict: true
+git:
+  default_branch: "main"
+  protected_branches: ["main", "master", "release/*"]
+  enforce_working_branch: true
+  require_pr_for_merge: true
+  delete_branch_on_merge: true
+  branch_naming:
+    initial: "feat/INIT-001-<short-slug>"
+    change_feature: "change/<CR_ID>-<short-slug>"
+    change_fix: "fix/<CR_ID>-<short-slug>"
+    hotfix: "hotfix/<CR_ID>-<short-slug>"
+    docs: "docs/<CYCLE_ID>-<short-slug>"
 toolchain:
   ui_design:
     policy: suggest_when_applicable

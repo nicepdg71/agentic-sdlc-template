@@ -149,6 +149,25 @@ UI 프론트엔드부터 백엔드 API, 데이터 모델, 런타임 AI 및 테�
 
 ---
 
+### Phase 6: Git Branch 격리 거버넌스 및 Fail-Closed Branch Guard 보완
+변경 요청(`CR-XXXX`) 및 구현 단계(`/implement-change`)에서 `main` 브랜치가 직접 수정되는 위험을 원천 차단하기 위해 SDLC 전 단계에 Git Branch 격리 체계를 표준화했습니다:
+
+1. **Git 브랜치 정책 및 가드 스크립트 구축**:
+   - `project.yaml`에 `git` 블록(`default_branch: "main"`, `protected_branches: ["main", "master", "release/*"]`, `enforce_working_branch: true`, `branch_naming`) 신설.
+   - [`Rule 05`](file:///F:/repository/agentic-sdlc-template/.agents/rules/05-git-change-control.md)에 SDLC 단계 ↔ Git 브랜치 매핑표 및 Fail-Closed 브랜치 가드 규정 강화.
+   - [`.github/scripts/check_working_branch.py`](file:///F:/repository/agentic-sdlc-template/.github/scripts/check_working_branch.py) 신설: 보호 브랜치(`main`, `master`, `release/*`) 또는 detached HEAD 감지 시 `PROTECTED BRANCH GUARD TRIGGERED` 출력 및 즉시 차단(exit 1).
+2. **워크플로우·프롬프트·스킬 전 주기 통합**:
+   - `record-change-decision.md`: CR 승인 시 전용 Working Branch(`change/<CR_ID>-<slug>`, `fix/<CR_ID>-<slug>`) 지정 및 분기.
+   - `plan-implementation.md` / `implementation-planning/SKILL.md`: `IMPLEMENTATION_PLAN.md`에 `Base Branch`, `Working Branch`, `Target Merge Branch` 명시 (G3 승인 대상).
+   - `implement-change.md` / `03-implementation/PROMPT.md`: 코드 수정 전 `check_working_branch.py` 필수 실행, `main` 감지 시 수정 금지 및 승인된 Working Branch 전환 후 재검증 의무화.
+   - `verify-release-candidate.md` / `prepare-release.md` / `deploy-production.md` / `close-change-cycle.md`: PR 생성 및 `ci-gate` 검증(G4) → Human Review 병합 및 RC Commit Binding(G5) → Annotated Git Release Tag(`vX.Y.Z`) → 병합 완료 브랜치 정리.
+3. **산출물 템플릿·스키마·검증·다이어그램 동기화**:
+   - `IMPLEMENTATION_PLAN.template.md`, `BUILD_HANDOFF.template.json`, `CHANGE_REQUEST.template.md`, `CHANGE_CLOSURE.template.md`, `CHANGE_REGISTER.md`, `.github/pull_request_template.md`, `stage-handoff.schema.json`에 브랜치/PR 추적 메타데이터 반영.
+   - `validate_agentic_sdlc.py`에 `project.yaml`의 `git` 블록 및 `check_working_branch.py` 존재 검증 추가.
+   - `docs/agentic_sdlc_process_diagrams.html`에 Card 5(Git Branch 격리 및 변경 사이클 병합 거버넌스 다이어그램) 추가.
+
+---
+
 ## 3. 거버넌스 및 유효성 검증 (Validation)
 
 통합 유효성 검증 스크립트 실행 결과:

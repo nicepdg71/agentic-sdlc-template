@@ -37,10 +37,18 @@ Change Request의 상태를 확정하고, 승인 시 하위 영향 산출물을 
    - 예: Requirement 변경 시, 기존 Design v1.0, Implementation Plan, Test Baseline을 `STALE`로 표시.
 5. **Cycle Approval 폴더 준비**:
    - `docs/approvals/<CR_ID>/` 디렉토리 준비.
-6. **다음 단계 안내 출력**:
+6. **Change Working Branch 지정 및 격리 준비 (Rule 05)**:
+   - 변경 작업이 `main` 브랜치에 직접 반영되지 않도록 전용 Working Branch 명칭을 확정한다:
+     - 기능/요구사항/설계 변경: `change/<CR_ID>-<short-slug>`
+     - 버그 수정: `fix/<CR_ID>-<short-slug>`
+     - 긴급 운영 수정: `hotfix/<CR_ID>-<short-slug>`
+   - `docs/changes/<CR_ID>/CHANGE_REQUEST.md` 및 `docs/changes/CHANGE_REGISTER.md`에 `Working Branch`를 기록한다.
+   - 현재 `main` 브랜치에 있는 경우, 기준 커밋(`main`)에서 전용 브랜치를 생성(`git checkout -b <working-branch>`)하거나 사용자에게 전환 명령을 안내한다.
+7. **다음 단계 안내 출력**:
    ```
    CR-XXXX
    status = APPROVED
+   Working Branch: <change/CR-XXXX-short-slug> (Base: main)
 
    Recommended next workflow:
    /<earliest-stage-workflow> (e.g. /analyze-requirements)

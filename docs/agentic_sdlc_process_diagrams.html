@@ -360,9 +360,36 @@ flowchart TD
       </div>
     </div>
 
-    <!-- Card 5: Governance Principles -->
+    <!-- Card 5: Git Branch Isolation & Merge Lifecycle -->
     <div class="card">
-      <h2>5. Agentic SDLC 핵심 거버넌스 4대 원칙</h2>
+      <h2>5. Git Branch 격리 및 변경 사이클 병합 거버넌스 (Fail-Closed Branch Guard)</h2>
+      <p class="desc">초기 개발 및 운영 변경 사이클(<code>CR-XXXX</code>)에서 <code>main</code> 브랜치 직접 수정을 원천 차단하고, 전용 Working Branch 생성 → 브랜치 가드 검증 → 구현/커밋 → Pull Request &amp; CI Gate → 인간 승인 병합 → 릴리스 태그 → 브랜치 정리까지 이어지는 Git 거버넌스 흐름입니다.</p>
+
+      <div class="mermaid">
+flowchart LR
+    MAIN_BASE[("main (Protected)<br/>Production v1.0.0")] --> CR_APP["CR 승인 (/record-change-decision)<br/>Working Branch 지정"]
+    CR_APP --> BRANCH_CREATE["Working Branch 생성<br/>change/CR-0001-short-slug<br/>(또는 fix/CR-0001-...)"]
+    BRANCH_CREATE --> PLAN["BUILD PLAN (G3)<br/>IMPLEMENTATION_PLAN.md에<br/>Working Branch 전략 명시"]
+    PLAN --> GUARD{"Fail-Closed Branch Guard<br/>check_working_branch.py"}
+    GUARD -- "main 감지 (BLOCKED)" --> STOP_GUARD["🛑 PROTECTED BRANCH<br/>GUARD TRIGGERED<br/>(전환 전 수정 금지)"]
+    GUARD -- "Working Branch 확인 (PASS)" --> CODE["BUILD CODE (/implement-change)<br/>Working Branch 내 구현 &amp;<br/>Atomic Commit"]
+    CODE --> PR["VERIFY (G4)<br/>Pull Request 생성<br/>(Working Branch → main)<br/>ci-gate PASS"]
+    PR --> MERGE["RELEASE PREP (G5)<br/>Human Review &amp; Merge<br/>(Agent 자체 병합 금지)"]
+    MERGE --> DEPLOY["DEPLOY (/deploy-production)<br/>G5 승인 Commit SHA 배포 &amp;<br/>Git Tag (v1.1.0) 생성"]
+    DEPLOY --> CLEANUP["CLOSE (/close-change-cycle)<br/>병합/태그 검증 &amp;<br/>Working Branch 정리"]
+    CLEANUP --> MAIN_NEXT[("main (Protected)<br/>Production v1.1.0")]
+
+    style MAIN_BASE fill:#e8eaf6,stroke:#283593,stroke-width:2px
+    style MAIN_NEXT fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+    style GUARD fill:#fff3e0,stroke:#e65100,stroke-width:2px
+    style STOP_GUARD fill:#ffebee,stroke:#c62828,stroke-width:2px
+    style PR fill:#e0f2fe,stroke:#0284c7,stroke-width:2px
+      </div>
+    </div>
+
+    <!-- Card 6: Governance Principles -->
+    <div class="card">
+      <h2>6. Agentic SDLC 핵심 거버넌스 5대 원칙</h2>
       <div class="rules-grid">
         <div class="rule-box">
           <div class="rule-title">1. Stop on Gate</div>
@@ -379,6 +406,10 @@ flowchart TD
         <div class="rule-box">
           <div class="rule-title">4. Upstream Preservation</div>
           <div class="rule-desc">영향을 받지 않은 상위 승인은 그대로 보존되며, 영향을 받은 하위 산출물만 STALE로 전환되어 갱신됩니다.</div>
+        </div>
+        <div class="rule-box">
+          <div class="rule-title">5. Fail-Closed Branch Isolation</div>
+          <div class="rule-desc">구현 및 변경 시 <code>main</code> 직접 수정을 원천 차단하고, 전용 Working Branch와 Pull Request·인간 리뷰를 통해서만 병합합니다.</div>
         </div>
       </div>
     </div>

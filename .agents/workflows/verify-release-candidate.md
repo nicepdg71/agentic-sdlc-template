@@ -49,14 +49,17 @@ Supporting:
 ## Execution
 
 1. `project.yaml` 및 Rules 읽기
-2. `@qa`, `@security`, `@ux` 역할 적용
-3. `.agents/prompts/04-test/PROMPT.md` 읽기
-4. 테스트 케이스 설계 및 실제 실행
-5. **UI Design Verification (UI 활성화 시)**:
+2. **Git Branch & Pull Request 검증 (Rule 05)**:
+   - 변경사항이 `main` 직접 커밋이 아닌 Working Branch(`BUILD_HANDOFF.json`의 `git.working_branch`)에 격리되어 있는지 확인 (`python .github/scripts/check_working_branch.py --cycle <CYCLE_ID>`).
+   - Pull Request (`<working-branch> -> main`)가 `.github/pull_request_template.md` 양식에 맞춰 작성되고 `ci-gate` 상태가 PASS인지 확인 (Agent 자체 병합 절대 금지).
+3. `@qa`, `@security`, `@ux` 역할 적용
+4. `.agents/prompts/04-test/PROMPT.md` 읽기
+5. 테스트 케이스 설계 및 실제 실행
+6. **UI Design Verification (UI 활성화 시)**:
    - 구현된 UI를 승인된 Stitch 디자인/핸드오프와 시각적/기능적으로 비교 검증 (브라우저 검증).
    - 상태별(Loading, Empty, Error, Success), Responsive, Accessibility 검증.
    - `docs/04-test/UI_VERIFICATION_REPORT.md` 생성.
-6. 산출물 생성/갱신:
+7. 산출물 생성/갱신:
    - `docs/04-test/TEST_PLAN.md`
    - `docs/04-test/TEST_CASES.md`
    - `docs/04-test/TEST_REPORT.md`
@@ -66,7 +69,7 @@ Supporting:
 
 ## Validation
 
-- Critical AC PASS, Required CI PASS, Critical Security Finding 없음, Blocking Defect 없음 확인
+- Critical AC PASS, Working Branch PR & Required CI (`ci-gate`) PASS, Critical Security Finding 없음, Blocking Defect 없음 확인
 
 ## Gate Review Preparation
 

@@ -48,11 +48,29 @@ This template establishes a standardized directory layout, agent governance rule
 
 ### 2. Repeatable Change Cycle (`CR-XXXX`)
 1. `/request-change`: Receive change request, perform Impact Analysis, determine Earliest Impacted Stage.
-2. `APPROVE CR-XXXX`: Human authorizes change, marks downstream artifacts as `STALE`.
-3. Re-enter Earliest Impacted Stage (`DEFINE`, `SPEC`, `DESIGN`, `BUILD PLAN`, `VERIFY`, or `RELEASE`).
-4. Re-obtain required gates up to G5.
-5. `/deploy-production`: Deploy updated release (e.g. v1.1.0).
-6. `/close-change-cycle`: Formally verify traceability and seal the Change Request as `CLOSED`.
+2. `APPROVE CR-XXXX`: Human authorizes change, marks downstream artifacts as `STALE`, and designates a dedicated Working Branch (`change/CR-XXXX-<slug>` or `fix/CR-XXXX-<slug>`).
+3. Re-enter Earliest Impacted Stage (`DEFINE`, `SPEC`, `DESIGN`, `BUILD PLAN`, `VERIFY`, or `RELEASE`) on the isolated Working Branch.
+4. Implement changes under the Fail-Closed Branch Guard (`python .github/scripts/check_working_branch.py`) — direct edits on `main` are blocked.
+5. Open a Pull Request (`Working Branch -> main`), pass `ci-gate` & Human Review, and re-obtain required gates up to G5.
+6. `/deploy-production`: Deploy exact G5-approved commit SHA and tag the release (`vX.Y.Z`).
+7. `/close-change-cycle`: Verify traceability, PR merge, release tag, and branch cleanup, then seal the Change Request as `CLOSED`.
+
+---
+
+## Git Branching & Fail-Closed Protection Strategy (Rule 05)
+
+To prevent accidental direct modifications to `main` during initial development or change cycles:
+- **Protected Branches (`project.yaml`)**: `main`, `master`, `release/*` are strictly protected from direct agent edits and commits.
+- **Working Branch Naming**:
+  - Initial Cycle: `feat/INIT-001-<short-slug>`
+  - Change Cycle Feature: `change/<CR_ID>-<short-slug>`
+  - Change Cycle Fix / Hotfix: `fix/<CR_ID>-<short-slug>`, `hotfix/<CR_ID>-<short-slug>`
+- **Fail-Closed Branch Guard**: Before modifying any source code in `/implement-change`, the agent must execute:
+  ```bash
+  python .github/scripts/check_working_branch.py --cycle <CYCLE_ID>
+  ```
+  If `main` or any protected branch is detected, implementation is blocked (`PROTECTED BRANCH GUARD TRIGGERED`) until switched to the G3-approved Working Branch.
+- **PR & Human Merge Only**: Changes merge into `main` exclusively via Pull Request with `ci-gate` PASS and Human Review (Agent self-merge is strictly prohibited).
 
 ---
 

@@ -18,7 +18,12 @@ owner: "@analyst"
 
 ## Current Production Version
 - Version: <CURRENT_PRODUCTION_VERSION>
+- Base Branch: main
 - Commit: <CURRENT_COMMIT_SHA>
+
+## Designated Git Working Branch (Rule 05)
+- Working Branch: `<change/<CR_ID>-<short-slug> or fix/<CR_ID>-<short-slug>>`
+- Merge Policy: Pull Request (`<working-branch> -> main`) + `ci-gate` + Human Review (No direct commits to `main`)
 
 ## Requested Change
 - **Summary**: <DETAILED_DESCRIPTION_OF_CHANGE>

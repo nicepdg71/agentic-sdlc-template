@@ -41,12 +41,13 @@ Supporting:
 
 ## Execution
 
-1. Release Candidate 식별 및 G5 Approval 확인
+1. Release Candidate 식별 및 G5 Approval 확인 (Checked-out Git Commit SHA와 G5 승인 SHA 100% 일치 확인)
 2. 승인된 배포 절차 수행 (`scripts/deploy-production.sh`)
 3. Smoke Test 실행 (`scripts/smoke-test.sh`)
 4. 모니터링 및 상태 확인
 5. 실패 시 승인된 롤백 기준 적용 (`docs/05-release/ROLLBACK_PLAN.md`)
-6. 최종 결과 기록
+6. **Git Release Tag 생성**: 배포 및 Smoke Test 성공 시 해당 G5 승인 커밋에 Annotated Tag 생성 (`git tag -a v<VERSION> <COMMIT_SHA> -m "Release v<VERSION> (<CYCLE_ID>)"`)
+7. 최종 결과 기록
 
 ## Completion & Next Steps
 

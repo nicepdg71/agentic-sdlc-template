@@ -59,6 +59,19 @@
       ]
     },
 
+    "git": {
+      "type": "object",
+      "description": "Git branching and commit traceability metadata (required for BUILD and RELEASE stages)",
+      "properties": {
+        "base_branch": { "type": "string" },
+        "working_branch": { "type": "string" },
+        "base_commit": { "type": "string" },
+        "head_commit": { "type": "string" },
+        "branch_guard_passed": { "type": "boolean" },
+        "pull_request_url": { "type": "string" }
+      }
+    },
+
     "inputs": {
       "type": "array"
     },
